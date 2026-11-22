@@ -34,7 +34,7 @@ def main():
                 continue
 
             conversation.append({
-                "role":"Asistant",
+                "role":"assistant",
                 "content":response,
             })
 
