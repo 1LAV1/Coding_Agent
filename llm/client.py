@@ -1,9 +1,9 @@
 from openai import (OpenAI, AuthenticationError,APIConnectionError,APITimeoutError,RateLimitError,APIStatusError)
 from config import API_KEY,BASE_URL,MODEL_NAME
 from utilities.utility import log
-from tools.registery import TOOL_RESGISTERY
+from tools.registery import execute_tool
 import json
-from tools.schemas import calculator_schema
+from tools.schemas import TOOLS
 from dotenv import load_dotenv
 
 
@@ -13,23 +13,23 @@ load_dotenv()
 client = OpenAI(
     base_url=BASE_URL,
     api_key=API_KEY,
-    timeout=30.0,
+    timeout=120.0,
     max_retries=2
 )
 
 
 
-
+MAX_ITERATION=10
 
 
 def get_response(message):
-    while True:
-
+    for _ in range(MAX_ITERATION):
+        print("LLM iteration:", _ + 1)
         try:
             response = client.chat.completions.create(
                 model=MODEL_NAME,
                 messages=message,
-                tools=[calculator_schema],
+                tools=TOOLS,
                 tool_choice="auto"
             )
 
@@ -40,21 +40,26 @@ def get_response(message):
 
                 for tool_call in response.tool_calls:
                     function_name=tool_call.function.name
-                    arguments=json.loads(tool_call.function.arguments)
                     tool_call_id=tool_call.id
+                    arguments=None
+                    try:
+                        arguments=json.loads(tool_call.function.arguments)
+
+                        if not isinstance(arguments, dict):
+                            raise ValueError("Tool arguments must be a JSON object")
+
+                        result = execute_tool(function_name, arguments)
+                        
+                    except (json.JSONDecodeError,ValueError) as e :
+                        result = f"Invalid tool arguments: {str(e)}"
+
+                    except Exception as e:
+                        result = f"Tool execution failed: {str(e)}"
+            
                     print("Function:", function_name)
                     print("Arguments:", arguments)
                     print("Tool Call ID:", tool_call_id)
-                    function_to_call = TOOL_RESGISTERY.get(function_name)
-
-                    if function_to_call:
-                        try:
-                            result = function_to_call(**arguments)
-                        except Exception as e:
-                            result = f"Tool execution failed: {str(e)}"
-                    else:
-                        result = f"Unknown function: {function_name}"
-
+                    
                     message.append({
                                 "role": "tool",
                                 "tool_call_id": tool_call_id,
@@ -69,16 +74,28 @@ def get_response(message):
             raise ValueError(
                 "The model returned neither text nor tool calls"
             )
-        except AuthenticationError :
-            log("authentication failed , check your api key  ")
-        except APIConnectionError:
-            log("Unable to connect to llm server")
-        except APITimeoutError:
-            log("The request timed out")
-        except RateLimitError:
-            log("Rate limit exceded. Try again later")
+        except AuthenticationError as e:
+            print("Authentication failed:", str(e))
+            return None
+
+        except APIConnectionError as e:
+            print("API connection error:", str(e))
+            return None
+
+        except APITimeoutError as e:
+            print("API request timed out:", str(e))
+            return None
+
+        except RateLimitError as e:
+            print("Rate limit exceeded:", str(e))
+            return None
+
         except APIStatusError as e:
-            print(f"API returned an error : {e.status_code}")
+            print("API status:", e.status_code)
+            print("API details:", e.response.text)
+            return None
         except ValueError as e :
             print(f"Invalid rewsponse :{e}")
             return None
+    return "Maximum tool-calling iterations reached."
+

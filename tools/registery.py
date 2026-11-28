@@ -1,9 +1,12 @@
 from tools.calculator import calculator
+from tools.terminal import run_command,run_tests
 
 
 
 TOOL_RESGISTERY ={
-    "calculator":calculator
+    "calculator":calculator,
+    "run_command":run_command,
+    "run_tests":run_tests
 }
 
 def execute_tool(tool_name,arguments):

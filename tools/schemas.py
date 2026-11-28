@@ -31,3 +31,50 @@ calculator_schema = {
         }
     }
 }
+
+
+run_command_schema = {
+    "type": "function",
+    "function": {
+        "name": "run_command",
+        "description": "used for running commands in terminal",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "command": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Command and its arguments as a list of strings"
+                    },
+               
+            },
+            "required": ["command"],
+            "additionalProperties": False,
+        }
+    }
+}
+
+run_tests_schema= {
+    "type": "function",
+    "function": {
+        "name": "run_tests",
+        "description": "Runs the project's test suite using pytest.",
+        "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": False,
+
+
+        }
+    }
+}
+
+
+TOOLS = [
+    calculator_schema,
+    run_command_schema,
+    run_tests_schema
+]

@@ -1,0 +1,8 @@
+Use the run_command tool to execute the command ["unknown_command_xyz"].If it fails, explain the error and do not retry the command.
+
+
+
+First, use the calculator tool to calculate 15 * 6. After receiving the result, use the calculator tool again to add 10 to that result. Tell me the final answer and show both calculations.
+
+
+First, use the calculator to calculate 20 + 30. After receiving the result, explain what the result means in one sentence. Do not call any more tools.
