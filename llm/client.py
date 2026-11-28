@@ -44,6 +44,7 @@ def get_response(message):
                     function_name=tool_call.function.name
                     tool_call_id=tool_call.id
                     arguments=None
+                    status="Success"
                     try:
                         arguments=json.loads(tool_call.function.arguments)
 
@@ -54,20 +55,26 @@ def get_response(message):
                             result = execute_tool(function_name, arguments)
                         finally:
                             execution_time = time.time() - start_time
-                            print(f"Execution time: {execution_time:.2f} seconds")
+                            # print(f"Execution time: {execution_time:.2f} seconds")
 
                         
                         # result = execute_tool(function_name, arguments)
                         
                     except (json.JSONDecodeError,ValueError) as e :
+                        status = "FAILED"
                         result = f"Invalid tool arguments: {str(e)}"
 
                     except Exception as e:
+                        status = "FAILED"
                         result = f"Tool execution failed: {str(e)}"
             
-                    print("Function:", function_name)
-                    print("Arguments:", arguments)
-                    print("Tool Call ID:", tool_call_id)
+                    log("\n========== TOOL EXECUTION ==========")
+                    log(f"Tool       : {function_name}")
+                    log(f"Call ID    : {tool_call_id}")
+                    log(f"Status     : {status}")
+                    log(f"Duration   : {execution_time:.2f} seconds")
+                    log(f"Result     : {result}")
+                    log("====================================")
                     
                     message.append({
                                 "role": "tool",

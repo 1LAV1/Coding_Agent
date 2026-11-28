@@ -14,6 +14,8 @@ COMMAND_POLICIES = {
     "git": {
         "allowed_args": [
             ["status"],
+            ["commit"],
+            ["add"],
             ["diff"],
             ["log"]
         ]
