@@ -1,3 +1,5 @@
+import time
+
 from openai import (OpenAI, AuthenticationError,APIConnectionError,APITimeoutError,RateLimitError,APIStatusError)
 from config import API_KEY,BASE_URL,MODEL_NAME
 from utilities.utility import log
@@ -47,8 +49,15 @@ def get_response(message):
 
                         if not isinstance(arguments, dict):
                             raise ValueError("Tool arguments must be a JSON object")
+                        start_time = time.time()
+                        try:
+                            result = execute_tool(function_name, arguments)
+                        finally:
+                            execution_time = time.time() - start_time
+                            print(f"Execution time: {execution_time:.2f} seconds")
 
-                        result = execute_tool(function_name, arguments)
+                        
+                        # result = execute_tool(function_name, arguments)
                         
                     except (json.JSONDecodeError,ValueError) as e :
                         result = f"Invalid tool arguments: {str(e)}"
