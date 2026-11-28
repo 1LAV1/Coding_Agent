@@ -26,7 +26,7 @@ MAX_ITERATION=10
 
 def get_response(message):
     for _ in range(MAX_ITERATION):
-        print("LLM iteration:", _ + 1)
+        log(f"LLM iteration:{ _ + 1}")
         try:
             response = client.chat.completions.create(
                 model=MODEL_NAME,
@@ -43,8 +43,9 @@ def get_response(message):
                 for tool_call in response.tool_calls:
                     function_name=tool_call.function.name
                     tool_call_id=tool_call.id
-                    arguments=None
-                    status="Success"
+                    arguments = None
+                    status = "SUCCESS"
+                    execution_time = 0.0
                     try:
                         arguments=json.loads(tool_call.function.arguments)
 
@@ -62,7 +63,7 @@ def get_response(message):
                         
                     except (json.JSONDecodeError,ValueError) as e :
                         status = "FAILED"
-                        result = f"Invalid tool arguments: {str(e)}"
+                        result = f"Invalid JSON arguments: {str(e)}"
 
                     except Exception as e:
                         status = "FAILED"

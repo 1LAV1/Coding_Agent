@@ -1,6 +1,7 @@
 
 from utilities.utility import log
 from llm.client import get_response
+from terminal_ui.interface import warning
 
 
 def main():
@@ -46,4 +47,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try :
+        main()
+    except KeyboardInterrupt :
+        warning("\n Agent Stopped by user ")
+    
