@@ -73,8 +73,27 @@ run_tests_schema= {
 }
 
 
+get_project_tree_schema={
+    "type":"function",
+    "function":{
+        "name":"get_project_tree",
+        "description":"Get the project directory structure by recursively listing folders and files. Use this tool when you need to understand the project layout or identify relevant files. Returns the project tree as text.",
+        "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": False,
+        
+        
+        }
+    }
+
+
+}
+
 TOOLS = [
     calculator_schema,
     run_command_schema,
-    run_tests_schema
+    run_tests_schema,
+    get_project_tree_schema
 ]
