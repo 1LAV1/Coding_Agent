@@ -1,6 +1,7 @@
 
 from utilities.utility import log
-from llm.client import get_response
+# from llm.client import get_response
+from agent.core import Agent
 from terminal_ui.interface import warning
 
 
@@ -9,7 +10,8 @@ def main():
     log("                 Welcome to the Terminal Coding agent!        ")
     log("==============================================================")
 
-    conversation=[]
+    
+    agent=Agent()
     while True:
         user_input= input("\nEnter your command (or type 'exit' to quit): ")
 
@@ -21,23 +23,16 @@ def main():
             print("Please enter a valid command.")
             continue
 
-        conversation.append({
-            "role": "user",
-            "content": user_input
-        })
+        
         print("Processing your command...")
         try:
-            response = get_response(conversation)
+            response = agent.run(user_input)
 
             if response is None:
                 print("Agent : I could not generate a response . PLease try again .")
-                conversation.pop()
                 continue
 
-            conversation.append({
-                "role":"assistant",
-                "content":response,
-            })
+            
 
             print(f"\nResponse:\n{response}")
 

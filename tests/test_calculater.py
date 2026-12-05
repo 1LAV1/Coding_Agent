@@ -1,6 +1,6 @@
 
 from tools.calculator import calculator
-from tools.registery import execute_tool
+from tools.registry import execute_tool
 
 
 print(calculator(10,5,"add"));

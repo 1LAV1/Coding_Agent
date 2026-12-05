@@ -26,6 +26,19 @@ def file_valiadtion(path):
     if not file_path.is_file(): 
         raise ValueError("Invalid file path")
 
+
+
+def request_approval(path, content):
+    # print("Proposed file:", path)
+    # print("Proposed content:")
+    # print(content)
+    answer = input("Do you approve? (yes/no): ").strip().lower()
+    if answer !='yes':
+        return False
+    return True
+    # Path(path).write_text("Changed by another process!", encoding="utf-8")
+    # return True
+
 def list_files(folder):
     folder=Path(folder).resolve()
     
@@ -66,18 +79,11 @@ def read_file(path):
         raise ValueError("File is not valid UTF-8 text")
     except PermissionError:
         raise ValueError("permission  denied while reading this file")
+    except OSError as e:
+        raise ValueError(f"Error reading file: {e}")
 
 
-def request_approval(path, content):
-    # print("Proposed file:", path)
-    # print("Proposed content:")
-    # print(content)
-    answer = input("Do you approve? (yes/no): ").strip().lower()
-    if answer !='yes':
-        return False
-    return True
-    # Path(path).write_text("Changed by another process!", encoding="utf-8")
-    # return True
+
 
     
 def write_file(path,content):

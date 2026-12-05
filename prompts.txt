@@ -6,3 +6,6 @@ First, use the calculator tool to calculate 15 * 6. After receiving the result, 
 
 
 First, use the calculator to calculate 20 + 30. After receiving the result, explain what the result means in one sentence. Do not call any more tools.
+
+
+Call find_symbols and return the raw tool results.Do not use previous conversation context.Do not summarize or invent any results.

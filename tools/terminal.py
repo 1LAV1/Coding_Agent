@@ -19,7 +19,13 @@ COMMAND_POLICIES = {
             ["diff"],
             ["log"]
         ]
-    }
+    },
+        "touch":{
+            "allowed_args":[
+                ["filename"],
+            ]
+        }
+    
 }
 
 

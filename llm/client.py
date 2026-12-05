@@ -3,7 +3,7 @@ import time
 from openai import (OpenAI, AuthenticationError,APIConnectionError,APITimeoutError,RateLimitError,APIStatusError)
 from config import API_KEY,BASE_URL,MODEL_NAME
 from utilities.utility import log
-from tools.registery import execute_tool
+from tools.registry import execute_tool
 import json
 from tools.schemas import TOOLS
 from dotenv import load_dotenv
@@ -36,10 +36,10 @@ def get_response(message):
             )
 
             response = response.choices[0].message
-            message.append(response.model_dump(exclude_none=True))
+            
 
             if(response.tool_calls):
-
+                message.append(response.model_dump(exclude_none=True))
                 for tool_call in response.tool_calls:
                     function_name=tool_call.function.name
                     tool_call_id=tool_call.id
